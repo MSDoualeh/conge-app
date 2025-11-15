@@ -26,9 +26,14 @@ next-env.d.ts
 *.tsbuildinfo
 
 # Production builds
-/build
+# IMPORTANT: Ne pas ignorer frontend/build/ et les ZIPs de production
 dist/
 dist
+
+# Keep production files for PlanetHoster deployment
+!frontend_build.zip
+!backend_api.zip
+!frontend/build/
 
 # Environment files (comprehensive coverage)
 
