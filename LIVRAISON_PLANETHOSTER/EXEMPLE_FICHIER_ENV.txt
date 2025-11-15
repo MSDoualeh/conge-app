@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════
+  FICHIER .env - À créer dans /staff/api/.env
+═══════════════════════════════════════════════════════════════
+
+COPIEZ le contenu ci-dessous dans un fichier nommé .env
+REMPLACEZ les valeurs en MAJUSCULES par vos vraies valeurs
+
+
+------- DÉBUT DU FICHIER .env (copiez à partir d'ici) -------
+
+MONGO_URL=mongodb+srv://VOTRE_USERNAME:VOTRE_PASSWORD@VOTRE_CLUSTER.mongodb.net/djibah_seafood_db?retryWrites=true&w=majority
+DB_NAME=djibah_seafood_db
+CORS_ORIGINS=https://staff.djibahseafood.com
+JWT_SECRET_KEY=VOTRE_CLE_JWT_GENEREE
+FRONTEND_URL=https://staff.djibahseafood.com
+
+------- FIN DU FICHIER .env (copiez jusqu'ici) -------
+
+
+═══════════════════════════════════════════════════════════════
+  EXEMPLE REMPLI (pour comprendre):
+═══════════════════════════════════════════════════════════════
+
+MONGO_URL=mongodb+srv://djibah_admin:MyPassword123@cluster0.abc123.mongodb.net/djibah_seafood_db?retryWrites=true&w=majority
+DB_NAME=djibah_seafood_db
+CORS_ORIGINS=https://staff.djibahseafood.com
+JWT_SECRET_KEY=a7f3d9e2b4c6f1a8d3e5b9c2f4a6d8e1b3c5f7a9d2e4b6c8f0a2d4e6b8c0f2a4
+FRONTEND_URL=https://staff.djibahseafood.com
+
+
+═══════════════════════════════════════════════════════════════
+  COMMENT OBTENIR CES VALEURS?
+═══════════════════════════════════════════════════════════════
+
+1. MONGO_URL:
+   → MongoDB Atlas → Clusters → Connect
+   → "Connect your application"
+   → Copiez l'URI et remplacez <username>, <password>
+
+2. DB_NAME:
+   → Laissez: djibah_seafood_db
+   (c'est le nom de votre base de données)
+
+3. CORS_ORIGINS:
+   → Laissez: https://staff.djibahseafood.com
+   (c'est votre domaine)
+
+4. JWT_SECRET_KEY:
+   → Générez avec:
+     python3 -c "import secrets; print(secrets.token_hex(32))"
+   OU: https://randomkeygen.com/
+
+5. FRONTEND_URL:
+   → Laissez: https://staff.djibahseafood.com
+   (c'est votre domaine)
+
+
+═══════════════════════════════════════════════════════════════
+  IMPORTANT!
+═══════════════════════════════════════════════════════════════
+
+⚠️ Le fichier .env doit être créé EXACTEMENT comme indiqué
+⚠️ Pas d'espaces autour du = (INCORRECT: KEY = value)
+⚠️ Pas de guillemets (INCORRECT: KEY="value")
+⚠️ Une seule ligne par variable
+⚠️ Pas de ligne vide entre les variables
+
+FORMAT CORRECT:
+KEY=value
+AUTRE_KEY=autre_value
+
+
+═══════════════════════════════════════════════════════════════
