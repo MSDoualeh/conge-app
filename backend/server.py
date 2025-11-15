@@ -226,8 +226,8 @@ async def create_employee(employee_data: EmployeeCreate, payload: dict = Depends
     # Generate employee number
     employee_id = await get_next_employee_number()
     
-    # Get base URL from environment or use default
-    base_url = os.environ.get('FRONTEND_URL', 'https://djibah-hr-system.preview.emergentagent.com')
+    # Get base URL from environment
+    base_url = os.environ.get('FRONTEND_URL', 'https://staff.djibahseafood.com')
     
     # Generate QR code
     qrcode_url = generate_qrcode(employee_id, base_url)
