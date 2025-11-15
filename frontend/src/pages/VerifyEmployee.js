@@ -93,39 +93,39 @@ const VerifyEmployee = () => {
                 <img
                   src={`${BACKEND_URL}${employee.photo_url}`}
                   alt={`${employee.first_name} ${employee.last_name}`}
-                  className="w-40 h-40 rounded-full object-cover border-4"
+                  className="w-28 h-28 rounded-full object-cover border-3"
                   style={{ borderColor: '#0077be' }}
                   data-testid="employee-photo"
                 />
               </div>
             ) : (
               <div className="flex justify-center">
-                <div className="w-40 h-40 rounded-full bg-gray-200 flex items-center justify-center border-4" style={{ borderColor: '#0077be' }}>
-                  <Users className="h-20 w-20 text-gray-400" />
+                <div className="w-28 h-28 rounded-full bg-gray-200 flex items-center justify-center border-3" style={{ borderColor: '#0077be' }}>
+                  <Users className="h-14 w-14 text-gray-400" />
                 </div>
               </div>
             )}
 
             {/* Badge Number */}
             <div className="text-center">
-              <p className="text-gray-600 text-sm mb-2">Numéro de badge</p>
-              <div className="inline-block px-6 py-2 rounded-full" style={{ background: 'linear-gradient(135deg, #0077be 0%, #00a8e8 100%)' }}>
-                <p className="text-white font-bold text-2xl" data-testid="employee-badge">{employee.employee_id}</p>
+              <p className="text-gray-600 text-xs mb-1">Numéro de badge</p>
+              <div className="inline-block px-4 py-1.5 rounded-full" style={{ background: 'linear-gradient(135deg, #0077be 0%, #00a8e8 100%)' }}>
+                <p className="text-white font-bold text-xl" data-testid="employee-badge">{employee.employee_id}</p>
               </div>
             </div>
 
             {/* Name */}
             <div className="text-center">
-              <p className="text-gray-600 text-sm mb-2">Nom complet</p>
-              <p className="text-3xl font-bold" style={{ color: '#0077be' }} data-testid="employee-fullname">
+              <p className="text-gray-600 text-xs mb-1">Nom complet</p>
+              <p className="text-2xl font-bold" style={{ color: '#0077be' }} data-testid="employee-fullname">
                 {employee.first_name} {employee.last_name}
               </p>
             </div>
 
             {/* Profile Type */}
             <div className="text-center">
-              <p className="text-gray-600 text-sm mb-2">Statut</p>
-              <p className="text-xl font-semibold text-gray-800" data-testid="employee-profile-type">
+              <p className="text-gray-600 text-xs mb-1">Statut</p>
+              <p className="text-lg font-semibold text-gray-800" data-testid="employee-profile-type">
                 {employee.profile_type || 'Employé'}
               </p>
             </div>
