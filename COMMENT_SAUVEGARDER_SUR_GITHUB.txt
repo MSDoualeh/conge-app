@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════════
+  COMMENT SAUVEGARDER CE PROJET SUR GITHUB
+═══════════════════════════════════════════════════════════════
+
+📦 FICHIERS IMPORTANTS À SAUVEGARDER:
+-------------------------------------
+✓ frontend_build.zip (798 KB)  → Build React prêt pour PlanetHoster
+✓ backend_api.zip (7.2 KB)     → API FastAPI prête pour PlanetHoster
+✓ README_GITHUB.md             → Documentation complète
+✓ frontend/                    → Code source React
+✓ backend/                     → Code source FastAPI
+
+
+═══════════════════════════════════════════════════════════════
+  MÉTHODE 1: Utiliser le bouton "Save to GitHub" (RECOMMANDÉ)
+═══════════════════════════════════════════════════════════════
+
+1. Dans l'interface Emergent, cherchez le bouton:
+   → "Save to GitHub" ou "Connect GitHub"
+
+2. Cliquez dessus et suivez les instructions pour:
+   - Connecter votre compte GitHub
+   - Choisir le nom du repository
+   - Sauvegarder tout le projet
+
+3. Une fois sur GitHub, vous pourrez:
+   → Télécharger frontend_build.zip
+   → Télécharger backend_api.zip
+   → Cloner le repo complet
+
+
+═══════════════════════════════════════════════════════════════
+  MÉTHODE 2: Manuel (si vous avez accès Git)
+═══════════════════════════════════════════════════════════════
+
+Si vous avez accès à Git dans Emergent:
+
+1. Initialisez Git (si pas déjà fait):
+   git init
+
+2. Ajoutez tous les fichiers:
+   git add .
+
+3. Committez:
+   git commit -m "Initial commit - Staff Djibah Seafood Production"
+
+4. Ajoutez votre remote GitHub:
+   git remote add origin https://github.com/VOTRE_USERNAME/VOTRE_REPO.git
+
+5. Poussez vers GitHub:
+   git push -u origin main
+
+
+═══════════════════════════════════════════════════════════════
+  CE QUI SERA SAUVEGARDÉ SUR GITHUB:
+═══════════════════════════════════════════════════════════════
+
+Fichiers production (IMPORTANT):
+✓ /app/frontend_build.zip       → Frontend prêt
+✓ /app/backend_api.zip          → Backend prêt
+✓ /app/README_GITHUB.md         → Documentation
+
+Code source:
+✓ /app/frontend/                → Code React
+✓ /app/backend/                 → Code FastAPI
+
+Fichiers ignorés (.gitignore):
+✗ node_modules/                 → Trop volumineux
+✗ .env                          → Sécurité
+✗ frontend/build/               → Déjà dans le ZIP
+✗ backend/uploads/photos/       → Fichiers utilisateurs
+✗ backend/uploads/qrcodes/      → Générés automatiquement
+
+
+═══════════════════════════════════════════════════════════════
+  APRÈS AVOIR SAUVEGARDÉ SUR GITHUB:
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur votre repository GitHub
+
+2. Téléchargez les fichiers de production:
+   → Cliquez sur "frontend_build.zip" → Download
+   → Cliquez sur "backend_api.zip" → Download
+
+3. Vous pouvez maintenant déployer sur PlanetHoster !
+
+
+═══════════════════════════════════════════════════════════════
+  VÉRIFICATION:
+═══════════════════════════════════════════════════════════════
+
+Une fois sur GitHub, vérifiez que vous voyez:
+
+✓ frontend_build.zip
+✓ backend_api.zip
+✓ README_GITHUB.md
+✓ frontend/src/
+✓ backend/server.py
+✓ backend/passenger_wsgi.py
+
+
+═══════════════════════════════════════════════════════════════
+  BESOIN D'AIDE?
+═══════════════════════════════════════════════════════════════
+
+Contactez le support Emergent:
+→ Chat support dans l'interface
+→ Email: support@emergent.sh
+
+Ils peuvent vous aider à sauvegarder votre projet sur GitHub.
+
+
+═══════════════════════════════════════════════════════════════
