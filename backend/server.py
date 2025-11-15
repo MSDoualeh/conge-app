@@ -73,7 +73,9 @@ class Employee(BaseModel):
     first_name: str
     last_name: str
     position: str
+    profile_type: str = "Employé"  # Employé, Consultant, Partenaire
     boat: Optional[str] = None
+    validity_date: Optional[str] = None  # Date de validité du badge (format: YYYY-MM-DD)
     photo_url: Optional[str] = None
     qrcode_url: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -82,13 +84,17 @@ class EmployeeCreate(BaseModel):
     first_name: str
     last_name: str
     position: str
+    profile_type: str = "Employé"
     boat: Optional[str] = None
+    validity_date: Optional[str] = None
 
 class EmployeeUpdate(BaseModel):
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     position: Optional[str] = None
+    profile_type: Optional[str] = None
     boat: Optional[str] = None
+    validity_date: Optional[str] = None
 
 # JWT Functions
 def create_access_token(data: dict):
