@@ -44,7 +44,9 @@ const EditEmployee = () => {
         first_name: employee.first_name,
         last_name: employee.last_name,
         position: employee.position,
+        profile_type: employee.profile_type || 'Employé',
         boat: employee.boat || '',
+        validity_date: employee.validity_date || '',
       });
 
       if (employee.photo_url) {
