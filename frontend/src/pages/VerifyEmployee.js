@@ -177,7 +177,7 @@ const VerifyEmployee = () => {
                   <img
                     src={`${BACKEND_URL}${employee.qrcode_url}`}
                     alt={`QR Code ${employee.employee_id}`}
-                    className="w-48 h-48 border-4 border-gray-200 rounded-lg"
+                    className="w-36 h-36 border-3 border-gray-200 rounded-lg"
                     data-testid="employee-qrcode"
                   />
                 </div>
