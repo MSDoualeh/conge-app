@@ -1,0 +1,254 @@
+╔═══════════════════════════════════════════════════════════════╗
+║      GUIDE D'INSTALLATION - Staff Djibah Seafood            ║
+║              PlanetHoster - Version Production               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 FICHIERS LIVRÉS:
+-------------------
+1_FRONTEND.zip (798 KB)   → À uploader dans /staff/public_html/
+2_BACKEND.zip (7.2 KB)    → À uploader dans /staff/api/
+GUIDE_INSTALLATION.txt    → Ce fichier
+
+
+🌐 VOTRE APPLICATION:
+--------------------
+URL: https://staff.djibahseafood.com
+API: https://staff.djibahseafood.com/api
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 1: MONGODB ATLAS (Base de données gratuite)
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://www.mongodb.com/cloud/atlas
+2. Créez un compte gratuit
+3. Créez un cluster (Gratuit M0)
+4. Créez un utilisateur:
+   - Database Access → Add New User
+   - Username: djibah_admin (par exemple)
+   - Password: (notez-le bien!)
+   
+5. Autorisez toutes les IPs:
+   - Network Access → Add IP Address
+   - IP: 0.0.0.0/0 → Allow Access from Anywhere
+
+6. Obtenez votre Connection String:
+   - Clusters → Connect → Connect your application
+   - Copiez l'URI qui ressemble à:
+     mongodb+srv://username:password@cluster.mongodb.net/
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 2: GÉNÉRER LA CLÉ DE SÉCURITÉ (JWT)
+═══════════════════════════════════════════════════════════════
+
+Sur votre ordinateur, ouvrez un terminal et tapez:
+
+   python3 -c "import secrets; print(secrets.token_hex(32))"
+
+OU utilisez un générateur en ligne:
+   https://randomkeygen.com/
+
+Copiez la clé générée (ex: a7f3d9e2b4c6...)
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 3: UPLOADER LE FRONTEND
+═══════════════════════════════════════════════════════════════
+
+1. Connectez-vous à cPanel PlanetHoster
+2. Ouvrez "File Manager"
+3. Créez le dossier: /staff/public_html/
+4. Décompressez 1_FRONTEND.zip sur votre PC
+5. Uploadez TOUT le contenu dans /staff/public_html/
+
+Structure finale:
+   /staff/public_html/
+   ├── index.html
+   ├── .htaccess
+   ├── static/
+   └── assets/
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 4: UPLOADER LE BACKEND
+═══════════════════════════════════════════════════════════════
+
+1. Dans File Manager, créez: /staff/api/
+2. Décompressez 2_BACKEND.zip sur votre PC
+3. Uploadez TOUT dans /staff/api/
+
+Structure finale:
+   /staff/api/
+   ├── server.py
+   ├── passenger_wsgi.py
+   ├── requirements.txt
+   ├── .env.example
+   └── uploads/
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 5: CRÉER LE FICHIER .env (IMPORTANT!)
+═══════════════════════════════════════════════════════════════
+
+1. Dans /staff/api/, créez un nouveau fichier nommé: .env
+2. Copiez-collez ce contenu ET REMPLACEZ les valeurs:
+
+------- DÉBUT DU FICHIER .env -------
+
+MONGO_URL=mongodb+srv://VOTRE_USERNAME:VOTRE_PASSWORD@VOTRE_CLUSTER.mongodb.net/djibah_seafood_db?retryWrites=true&w=majority
+DB_NAME=djibah_seafood_db
+CORS_ORIGINS=https://staff.djibahseafood.com
+JWT_SECRET_KEY=VOTRE_CLE_JWT_GENEREE_ETAPE_2
+FRONTEND_URL=https://staff.djibahseafood.com
+
+------- FIN DU FICHIER .env -------
+
+REMPLACEZ:
+   - VOTRE_USERNAME par votre username MongoDB
+   - VOTRE_PASSWORD par votre password MongoDB
+   - VOTRE_CLUSTER par le nom de votre cluster
+   - VOTRE_CLE_JWT_GENEREE_ETAPE_2 par la clé de l'étape 2
+
+3. Sauvegardez le fichier
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 6: CRÉER L'APPLICATION PYTHON
+═══════════════════════════════════════════════════════════════
+
+1. Dans cPanel, cherchez: "Setup Python App"
+2. Cliquez sur "Create Application"
+3. Remplissez:
+   
+   Python version: 3.11 (ou la plus récente disponible)
+   Application root: /staff/api
+   Application URL: staff.djibahseafood.com/api
+   Application startup file: passenger_wsgi.py
+   Application Entry point: application
+
+4. Cliquez "Create"
+
+5. Une fois créée, dans la page de l'app:
+   - Cliquez sur "Enter to the virtual environment"
+   - Copiez la commande affichée et exécutez dans Terminal:
+     
+     source /home/VOTRE_USERNAME/virtualenv/staff/api/3.11/bin/activate
+     cd /home/VOTRE_USERNAME/staff/api
+     pip install -r requirements.txt
+
+6. Attendez l'installation (1-2 minutes)
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 7: CRÉER LE SOUS-DOMAINE
+═══════════════════════════════════════════════════════════════
+
+1. Dans cPanel, cherchez: "Subdomains"
+2. Remplissez:
+   
+   Subdomain: staff
+   Domain: djibahseafood.com
+   Document Root: /staff/public_html
+
+3. Cliquez "Create"
+4. Attendez 5-10 minutes (propagation DNS)
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 8: CRÉER VOTRE COMPTE ADMIN
+═══════════════════════════════════════════════════════════════
+
+Une fois tout installé, créez votre compte admin:
+
+Option A - Via navigateur:
+   Utilisez un outil comme Postman ou:
+   https://reqbin.com/
+
+   POST https://staff.djibahseafood.com/api/auth/register
+   Content-Type: application/json
+   
+   Body:
+   {
+     "email": "admin@djibahseafood.com",
+     "password": "VotreMotDePasseSecurise123!"
+   }
+
+Option B - Via Terminal cPanel:
+   curl -X POST "https://staff.djibahseafood.com/api/auth/register" \
+     -H "Content-Type: application/json" \
+     -d '{"email":"admin@djibahseafood.com","password":"VotreMotDePasse123!"}'
+
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 9: TESTER L'APPLICATION
+═══════════════════════════════════════════════════════════════
+
+1. Ouvrez: https://staff.djibahseafood.com
+2. Vous devez voir la page de connexion avec le logo
+3. Connectez-vous avec:
+   Email: admin@djibahseafood.com
+   Password: celui que vous avez créé
+
+4. Testez en ajoutant un employé
+
+
+═══════════════════════════════════════════════════════════════
+  ❌ DÉPANNAGE
+═══════════════════════════════════════════════════════════════
+
+Frontend ne se charge pas:
+   → Vérifiez que index.html est dans /staff/public_html/
+   → Vérifiez le sous-domaine (Subdomains dans cPanel)
+   → Attendez 10 minutes pour la propagation DNS
+
+API ne répond pas (502/503):
+   → Vérifiez Setup Python App → Status: Running
+   → Vérifiez le fichier .env (syntaxe correcte)
+   → Redémarrez l'app Python
+   → Consultez les logs: /home/USERNAME/logs/
+
+Erreur MongoDB:
+   → Vérifiez votre MONGO_URL dans .env
+   → Vérifiez Network Access sur MongoDB Atlas
+   → Testez la connexion MongoDB
+
+Page blanche après login:
+   → Vérifiez les logs du navigateur (F12 → Console)
+   → Vérifiez que l'API répond: https://staff.djibahseafood.com/api/
+
+
+═══════════════════════════════════════════════════════════════
+  📞 SUPPORT
+═══════════════════════════════════════════════════════════════
+
+PlanetHoster Support: https://planethoster.com/support
+MongoDB Atlas Docs: https://www.mongodb.com/docs/atlas/
+
+
+═══════════════════════════════════════════════════════════════
+  ✅ CHECKLIST FINALE
+═══════════════════════════════════════════════════════════════
+
+□ MongoDB Atlas créé et configuré
+□ Clé JWT générée
+□ Frontend uploadé dans /staff/public_html/
+□ Backend uploadé dans /staff/api/
+□ Fichier .env créé avec les bonnes valeurs
+□ Application Python créée et démarrée
+□ Dépendances installées (pip install)
+□ Sous-domaine créé
+□ Compte admin créé
+□ Application testée et fonctionnelle
+□ SSL/HTTPS activé (automatique avec PlanetHoster)
+
+
+═══════════════════════════════════════════════════════════════
+
+🎉 Félicitations ! Votre application est en ligne !
+
+URL: https://staff.djibahseafood.com
+
+═══════════════════════════════════════════════════════════════
+Version: 1.0 Production
+Date: 15 Novembre 2025
