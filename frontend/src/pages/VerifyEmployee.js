@@ -63,30 +63,30 @@ const VerifyEmployee = () => {
   return (
     <div className="min-h-screen flex items-center justify-center ocean-bg p-4">
       <Card className="w-full max-w-2xl card" data-testid="verify-card">
-        <CardContent className="pt-12 pb-12">
+        <CardContent className="pt-6 pb-6">
           {/* Logo */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-4">
             <img
               src="/assets/djibah-logo.png"
               alt="Djibah Seafood"
-              className="h-24 w-24 mx-auto object-contain mb-4"
+              className="h-16 w-16 mx-auto object-contain mb-2"
               data-testid="verify-logo"
             />
-            <h1 className="text-2xl font-bold" style={{ color: '#0077be' }}>
+            <h1 className="text-xl font-bold" style={{ color: '#0077be' }}>
               Djibah Seafood Company SARL
             </h1>
           </div>
 
           {/* Verification Badge */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full" style={{ background: 'linear-gradient(135deg, #40e0d0 0%, #48d1cc 100%)' }}>
-              <CheckCircle className="h-6 w-6 text-white" />
-              <span className="text-white font-bold text-lg">Employé vérifié</span>
+          <div className="flex justify-center mb-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full" style={{ background: 'linear-gradient(135deg, #40e0d0 0%, #48d1cc 100%)' }}>
+              <CheckCircle className="h-5 w-5 text-white" />
+              <span className="text-white font-bold text-base">Staff vérifié</span>
             </div>
           </div>
 
           {/* Employee Info */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Photo */}
             {employee.photo_url ? (
               <div className="flex justify-center">
