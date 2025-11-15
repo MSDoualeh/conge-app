@@ -122,17 +122,39 @@ const VerifyEmployee = () => {
               </p>
             </div>
 
+            {/* Profile Type */}
+            <div className="text-center">
+              <p className="text-gray-600 text-sm mb-2">Statut</p>
+              <p className="text-xl font-semibold text-gray-800" data-testid="employee-profile-type">
+                {employee.profile_type || 'Employé'}
+              </p>
+            </div>
+
             {/* Position */}
             <div className="text-center">
               <p className="text-gray-600 text-sm mb-2">Fonction</p>
               <p className="text-xl font-semibold text-gray-800" data-testid="employee-position">{employee.position}</p>
             </div>
 
-            {/* Boat */}
+            {/* Boat - Only show if exists */}
             {employee.boat && (
               <div className="text-center">
                 <p className="text-gray-600 text-sm mb-2">Bateau assigné</p>
                 <p className="text-lg font-medium text-gray-700" data-testid="employee-boat">{employee.boat}</p>
+              </div>
+            )}
+
+            {/* Validity Date - Only show if exists */}
+            {employee.validity_date && (
+              <div className="text-center">
+                <p className="text-gray-600 text-sm mb-2">Valide jusqu'au</p>
+                <p className="text-lg font-semibold text-gray-800" data-testid="employee-validity">
+                  {new Date(employee.validity_date).toLocaleDateString('fr-FR', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </p>
               </div>
             )}
 
@@ -146,6 +168,21 @@ const VerifyEmployee = () => {
                 })}
               </p>
             </div>
+
+            {/* QR Code */}
+            {employee.qrcode_url && (
+              <div className="text-center pt-6 border-t">
+                <p className="text-gray-600 text-sm mb-4 font-medium">Scanner pour vérifier cet employé</p>
+                <div className="flex justify-center">
+                  <img
+                    src={`${BACKEND_URL}${employee.qrcode_url}`}
+                    alt={`QR Code ${employee.employee_id}`}
+                    className="w-48 h-48 border-4 border-gray-200 rounded-lg"
+                    data-testid="employee-qrcode"
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
