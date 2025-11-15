@@ -70,13 +70,17 @@ chainlit.md
 agenthub/agents/youtube/db
 
 # Archive files and large assets
-**/*.zip
+# IMPORTANT: Garder les ZIPs de production
 **/*.tar.gz
 **/*.tar
 **/*.tgz
 *.pack
 *.deb
 *.dylib
+
+# Exception: Garder les fichiers de production pour PlanetHoster
+!frontend_build.zip
+!backend_api.zip
 
 # Build caches
 .cache/
