@@ -183,7 +183,16 @@ const Dashboard = ({ setIsAuthenticated }) => {
                           )}
                         </TableCell>
                         <TableCell>
-                          <span className="badge-ocean" data-testid="employee-badge">{employee.employee_id}</span>
+                          <a
+                            href={`/verify/${employee.employee_id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="badge-ocean cursor-pointer hover:opacity-80 transition-opacity inline-block"
+                            data-testid="employee-badge"
+                            title="Voir la fiche publique"
+                          >
+                            {employee.employee_id}
+                          </a>
                         </TableCell>
                         <TableCell className="font-medium" data-testid="employee-name">
                           {employee.first_name} {employee.last_name}
