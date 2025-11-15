@@ -237,7 +237,9 @@ async def create_employee(employee_data: EmployeeCreate, payload: dict = Depends
         first_name=employee_data.first_name,
         last_name=employee_data.last_name,
         position=employee_data.position,
+        profile_type=employee_data.profile_type,
         boat=employee_data.boat,
+        validity_date=employee_data.validity_date,
         qrcode_url=qrcode_url
     )
     
