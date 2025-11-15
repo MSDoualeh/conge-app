@@ -65,23 +65,23 @@ const VerifyEmployee = () => {
       <Card className="w-full max-w-2xl card" data-testid="verify-card">
         <CardContent className="pt-4 pb-4">
           {/* Logo */}
-          <div className="text-center mb-4">
+          <div className="text-center mb-3">
             <img
               src="/assets/djibah-logo.png"
               alt="Djibah Seafood"
-              className="h-16 w-16 mx-auto object-contain mb-2"
+              className="h-14 w-14 mx-auto object-contain mb-1"
               data-testid="verify-logo"
             />
-            <h1 className="text-xl font-bold" style={{ color: '#0077be' }}>
+            <h1 className="text-lg font-bold" style={{ color: '#0077be' }}>
               Djibah Seafood Company SARL
             </h1>
           </div>
 
           {/* Verification Badge */}
-          <div className="flex justify-center mb-4">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full" style={{ background: 'linear-gradient(135deg, #40e0d0 0%, #48d1cc 100%)' }}>
-              <CheckCircle className="h-5 w-5 text-white" />
-              <span className="text-white font-bold text-base">Staff vérifié</span>
+          <div className="flex justify-center mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full" style={{ background: 'linear-gradient(135deg, #40e0d0 0%, #48d1cc 100%)' }}>
+              <CheckCircle className="h-4 w-4 text-white" />
+              <span className="text-white font-bold text-sm">Staff vérifié</span>
             </div>
           </div>
 
