@@ -159,7 +159,7 @@ const VerifyEmployee = () => {
             )}
 
             {/* Created Date */}
-            <div className="text-center pt-3 border-t">
+            <div className="text-center pt-2 border-t mt-2">
               <p className="text-gray-500 text-xs">
                 Employé depuis le {new Date(employee.created_at).toLocaleDateString('fr-FR', {
                   day: '2-digit',
@@ -171,13 +171,13 @@ const VerifyEmployee = () => {
 
             {/* QR Code */}
             {employee.qrcode_url && (
-              <div className="text-center pt-3 border-t">
+              <div className="text-center pt-2 border-t mt-2">
                 <p className="text-gray-600 text-xs mb-2 font-medium">Scanner pour vérifier cet employé</p>
                 <div className="flex justify-center">
                   <img
                     src={`${BACKEND_URL}${employee.qrcode_url}`}
                     alt={`QR Code ${employee.employee_id}`}
-                    className="w-36 h-36 border-3 border-gray-200 rounded-lg"
+                    className="w-32 h-32 border-2 border-gray-200 rounded-lg"
                     data-testid="employee-qrcode"
                   />
                 </div>
