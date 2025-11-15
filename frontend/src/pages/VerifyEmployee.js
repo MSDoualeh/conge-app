@@ -86,7 +86,7 @@ const VerifyEmployee = () => {
           </div>
 
           {/* Employee Info */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             {/* Photo */}
             {employee.photo_url ? (
               <div className="flex justify-center">
