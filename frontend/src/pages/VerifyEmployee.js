@@ -93,15 +93,15 @@ const VerifyEmployee = () => {
                 <img
                   src={`${BACKEND_URL}${employee.photo_url}`}
                   alt={`${employee.first_name} ${employee.last_name}`}
-                  className="w-28 h-28 rounded-full object-cover border-3"
+                  className="w-24 h-24 rounded-full object-cover border-2"
                   style={{ borderColor: '#0077be' }}
                   data-testid="employee-photo"
                 />
               </div>
             ) : (
               <div className="flex justify-center">
-                <div className="w-28 h-28 rounded-full bg-gray-200 flex items-center justify-center border-3" style={{ borderColor: '#0077be' }}>
-                  <Users className="h-14 w-14 text-gray-400" />
+                <div className="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center border-2" style={{ borderColor: '#0077be' }}>
+                  <Users className="h-12 w-12 text-gray-400" />
                 </div>
               </div>
             )}
