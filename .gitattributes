@@ -1,0 +1,9 @@
+# Fichiers de production pour PlanetHoster - TOUJOURS inclure
+frontend_build.zip -diff
+backend_api.zip -diff
+frontend/build/** -diff
+
+# Forcer l'inclusion des fichiers de production
+!frontend_build.zip
+!backend_api.zip
+!frontend/build/
