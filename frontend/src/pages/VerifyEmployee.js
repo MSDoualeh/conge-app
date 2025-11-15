@@ -61,9 +61,9 @@ const VerifyEmployee = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center ocean-bg p-4">
+    <div className="min-h-screen flex items-center justify-center ocean-bg p-3">
       <Card className="w-full max-w-2xl card" data-testid="verify-card">
-        <CardContent className="pt-6 pb-6">
+        <CardContent className="pt-4 pb-4">
           {/* Logo */}
           <div className="text-center mb-4">
             <img
