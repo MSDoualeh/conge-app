@@ -215,9 +215,27 @@ const EditEmployee = () => {
                 />
               </div>
 
+              {/* Profile Type */}
+              <div className="space-y-2">
+                <Label htmlFor="profile_type">Type de profil *</Label>
+                <Select
+                  value={formData.profile_type}
+                  onValueChange={(value) => setFormData({ ...formData, profile_type: value })}
+                >
+                  <SelectTrigger className="input-ocean" data-testid="profile-type-select">
+                    <SelectValue placeholder="Sélectionner un type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Employé">Employé</SelectItem>
+                    <SelectItem value="Consultant">Consultant</SelectItem>
+                    <SelectItem value="Partenaire">Partenaire</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
               {/* Boat */}
               <div className="space-y-2">
-                <Label htmlFor="boat">Bateau</Label>
+                <Label htmlFor="boat">Bateau (optionnel)</Label>
                 <Input
                   id="boat"
                   name="boat"
@@ -225,6 +243,20 @@ const EditEmployee = () => {
                   onChange={handleInputChange}
                   className="input-ocean"
                   data-testid="boat-input"
+                />
+              </div>
+
+              {/* Validity Date */}
+              <div className="space-y-2">
+                <Label htmlFor="validity_date">Date de validité du badge (optionnel)</Label>
+                <Input
+                  id="validity_date"
+                  name="validity_date"
+                  type="date"
+                  value={formData.validity_date}
+                  onChange={handleInputChange}
+                  className="input-ocean"
+                  data-testid="validity-date-input"
                 />
               </div>
 
