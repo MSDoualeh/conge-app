@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+__pycache__/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# IMPORTANT: GARDER LES FICHIERS DE PRODUCTION
+!djibah_frontend_production.zip
+!djibah_backend_production.zip
+!frontend/build/
+!FICHIERS_PRODUCTION_PLANETHOSTER.md
