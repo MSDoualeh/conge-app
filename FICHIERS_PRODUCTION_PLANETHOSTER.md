@@ -120,12 +120,12 @@ Document Root: /staff/public_html
 
 ---
 
-## 🔑 Identifiants par défaut
+## 🔑 Identifiants Administrateur Unique
 
 **Email:** admin@djibahseafood.com  
-**Mot de passe:** admin123
+**Mot de passe:** DJiStaff2026@@++
 
-⚠️ **À changer immédiatement après la première connexion**
+⚠️ **Compte unique - Ne créez pas d'autres comptes admin**
 
 ---
 
