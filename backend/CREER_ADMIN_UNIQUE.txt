@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════
+  CRÉER L'ADMINISTRATEUR UNIQUE
+  Email: admin@djibahseafood.com
+  Password: DJiStaff2026@@++
+═══════════════════════════════════════════════════════════════
+
+📋 MÉTHODE 1: Via script Python (RECOMMANDÉ)
+---------------------------------------------
+
+1. Assurez-vous que MongoDB est configuré dans .env
+
+2. Sur PlanetHoster, via Terminal:
+
+   cd /home/VOTRE_USERNAME/staff/api
+   source /home/VOTRE_USERNAME/virtualenv/staff/api/3.11/bin/activate
+   python3 create_admin.py
+
+3. Le script va:
+   ✓ Créer l'admin si n'existe pas
+   ✓ Mettre à jour le mot de passe si existe
+   ✓ Supprimer les autres comptes admin
+
+
+═══════════════════════════════════════════════════════════════
+  MÉTHODE 2: Via API directement
+═══════════════════════════════════════════════════════════════
+
+Option A - Avec curl (Terminal):
+
+curl -X POST "https://staff.djibahseafood.com/api/auth/register" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@djibahseafood.com","password":"DJiStaff2026@@++"}'
+
+
+Option B - Avec Postman ou navigateur:
+
+URL: https://staff.djibahseafood.com/api/auth/register
+Method: POST
+Headers: Content-Type: application/json
+Body:
+{
+  "email": "admin@djibahseafood.com",
+  "password": "DJiStaff2026@@++"
+}
+
+
+═══════════════════════════════════════════════════════════════
+  IDENTIFIANTS FINAUX
+═══════════════════════════════════════════════════════════════
+
+Email    : admin@djibahseafood.com
+Password : DJiStaff2026@@++
+
+⚠️ Ces identifiants sont UNIQUES et PERMANENTS
+⚠️ Gardez-les en sécurité
+
+
+═══════════════════════════════════════════════════════════════
+  CONNEXION À L'APPLICATION
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://staff.djibahseafood.com
+
+2. Entrez:
+   Email    : admin@djibahseafood.com
+   Password : DJiStaff2026@@++
+
+3. Cliquez sur "Se connecter"
+
+
+═══════════════════════════════════════════════════════════════
