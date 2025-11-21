@@ -1,0 +1,44 @@
+═══════════════════════════════════════════════════════════════
+  FICHIERS POUR PLANETHOSTER
+  Staff Djibah Seafood
+═══════════════════════════════════════════════════════════════
+
+📦 FICHIERS À TÉLÉCHARGER DEPUIS GITHUB:
+-----------------------------------------
+
+1. FRONTEND_PLANETHOSTER.zip (797 KB)
+   → À décompresser et uploader dans /staff/public_html/
+
+2. BACKEND_PLANETHOSTER.zip (9.3 KB)
+   → À décompresser et uploader dans /staff/api/
+
+
+🔑 IDENTIFIANTS ADMIN UNIQUE:
+------------------------------
+
+Email    : admin@djibahseafood.com
+Password : DJiStaff2026@@++
+
+
+🌐 URL DE L'APPLICATION:
+-------------------------
+
+https://staff.djibahseafood.com
+
+
+📋 GUIDE COMPLET:
+-----------------
+
+Consultez: FICHIERS_PRODUCTION_PLANETHOSTER.md
+
+
+✅ NOUVEAU BADGE:
+-----------------
+
+✓ Badge "Propulsé par Djibah Seafood" en bas à droite
+✓ Logo Djibah Seafood (crabe)
+✓ Couleurs maritimes
+✓ Lien vers djibahseafood.com
+
+
+═══════════════════════════════════════════════════════════════
