@@ -1,273 +1,273 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'sonner';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../components/ui/alert-dialog';
-import { UserPlus, LogOut, Edit, Trash2, QrCode, Users } from 'lucide-react';
+import Layout from '../components/Layout';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const Dashboard = ({ setIsAuthenticated }) => {
-  const [employees, setEmployees] = useState([]);
+function authHeader() {
+  return { Authorization: `Bearer ${localStorage.getItem('token')}` };
+}
+
+function StatusBadge({ status }) {
+  const map = {
+    en_attente: ['status-badge status-pending', 'En attente'],
+    approuve: ['status-badge status-approved', 'Approuvé'],
+    rejete: ['status-badge status-rejected', 'Rejeté'],
+    annule: ['status-badge status-cancelled', 'Annulé'],
+  };
+  const [cls, label] = map[status] || ['status-badge', status];
+  return <span className={cls}>{label}</span>;
+}
+
+export default function Dashboard({ user, onLogout }) {
+  const [stats, setStats] = useState(null);
+  const [recentRequests, setRecentRequests] = useState([]);
+  const [balances, setBalances] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [employeeToDelete, setEmployeeToDelete] = useState(null);
-  const navigate = useNavigate();
+  const isAdmin = user?.role === 'admin';
 
   useEffect(() => {
-    fetchEmployees();
+    loadData();
   }, []);
 
-  const fetchEmployees = async () => {
+  const loadData = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const response = await axios.get(`${API}/employees`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setEmployees(response.data);
-    } catch (error) {
-      toast.error('Erreur lors du chargement des employés');
-      if (error.response?.status === 401) {
-        handleLogout();
+      const [statsRes, reqRes] = await Promise.all([
+        axios.get(`${API}/dashboard/stats`, { headers: authHeader() }),
+        axios.get(`${API}/leave-requests`, { headers: authHeader() }),
+      ]);
+      setStats(statsRes.data);
+      setRecentRequests(reqRes.data.slice(0, 5));
+
+      if (!isAdmin && user?.id) {
+        const balRes = await axios.get(`${API}/leave-balance/${user.id}`, { headers: authHeader() });
+        setBalances(balRes.data);
       }
+    } catch {
+      toast.error('Erreur lors du chargement des données');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    setIsAuthenticated(false);
-    navigate('/login');
-    toast.info('Déconnexion réussie');
-  };
-
-  const handleDeleteClick = (employee) => {
-    setEmployeeToDelete(employee);
-    setDeleteDialogOpen(true);
-  };
-
-  const handleDeleteConfirm = async () => {
-    try {
-      const token = localStorage.getItem('token');
-      await axios.delete(`${API}/employees/${employeeToDelete.id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      toast.success('Employé supprimé avec succès');
-      fetchEmployees();
-    } catch (error) {
-      toast.error('Erreur lors de la suppression');
-    } finally {
-      setDeleteDialogOpen(false);
-      setEmployeeToDelete(null);
-    }
-  };
-
-  const downloadQRCode = (qrcodeUrl, employeeId) => {
-    const link = document.createElement('a');
-    link.href = `${BACKEND_URL}${qrcodeUrl}`;
-    link.download = `${employeeId}-qrcode.png`;
-    link.click();
-  };
-
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center ocean-bg">
-        <div className="spinner"></div>
-      </div>
+      <Layout user={user} onLogout={onLogout}>
+        <div className="loading-center"><div className="spinner" /></div>
+      </Layout>
     );
   }
 
   return (
-    <div className="min-h-screen ocean-bg p-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <img
-              src="/assets/djibah-logo.png"
-              alt="Djibah Seafood"
-              className="h-16 w-16 object-contain"
-              data-testid="dashboard-logo"
-            />
-            <div>
-              <h1 className="text-4xl font-bold" style={{ color: '#0077be' }}>
-                Staff Djibah Seafood
-              </h1>
-              <p className="text-gray-600 mt-1">Gestion des employés</p>
-            </div>
-          </div>
-          <Button
-            onClick={handleLogout}
-            variant="outline"
-            className="flex items-center gap-2"
-            data-testid="logout-button"
-          >
-            <LogOut className="h-4 w-4" />
-            Déconnexion
-          </Button>
-        </div>
-
-        {/* Stats Card */}
-        <Card className="mb-6 card">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="p-4 rounded-full" style={{ background: 'linear-gradient(135deg, #0077be 0%, #00a8e8 100%)' }}>
-                <Users className="h-8 w-8 text-white" />
-              </div>
-              <div>
-                <p className="text-gray-600 text-sm">Total des employés</p>
-                <p className="text-4xl font-bold" style={{ color: '#0077be' }} data-testid="employee-count">
-                  {employees.length}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Employees Table */}
-        <Card className="card">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-2xl" style={{ color: '#0077be' }}>
-              Liste des employés
-            </CardTitle>
-            <Button
-              onClick={() => navigate('/add-employee')}
-              className="btn-ocean flex items-center gap-2"
-              data-testid="add-employee-button"
-            >
-              <UserPlus className="h-4 w-4" />
-              Ajouter un employé
-            </Button>
-          </CardHeader>
-          <CardContent>
-            {employees.length === 0 ? (
-              <div className="text-center py-12" data-testid="no-employees-message">
-                <Users className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-                <p className="text-gray-600 text-lg">Aucun employé enregistré</p>
-                <p className="text-gray-500 text-sm mt-2">Cliquez sur "Ajouter un employé" pour commencer</p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <Table className="table-ocean">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="text-white">Photo</TableHead>
-                      <TableHead className="text-white">Badge</TableHead>
-                      <TableHead className="text-white">Nom complet</TableHead>
-                      <TableHead className="text-white">Poste</TableHead>
-                      <TableHead className="text-white">Bateau</TableHead>
-                      <TableHead className="text-white">QR Code</TableHead>
-                      <TableHead className="text-white">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {employees.map((employee) => (
-                      <TableRow key={employee.id} data-testid={`employee-row-${employee.employee_id}`}>
-                        <TableCell>
-                          {employee.photo_url ? (
-                            <img
-                              src={`${BACKEND_URL}${employee.photo_url}`}
-                              alt={`${employee.first_name} ${employee.last_name}`}
-                              className="h-12 w-12 rounded-full object-cover"
-                              data-testid="employee-photo"
-                            />
-                          ) : (
-                            <div className="h-12 w-12 rounded-full bg-gray-200 flex items-center justify-center">
-                              <Users className="h-6 w-6 text-gray-400" />
-                            </div>
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          <a
-                            href={`/verify/${employee.employee_id}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="badge-ocean cursor-pointer hover:opacity-80 transition-opacity inline-block"
-                            data-testid="employee-badge"
-                            title="Voir la fiche publique"
-                          >
-                            {employee.employee_id}
-                          </a>
-                        </TableCell>
-                        <TableCell className="font-medium" data-testid="employee-name">
-                          {employee.first_name} {employee.last_name}
-                        </TableCell>
-                        <TableCell data-testid="employee-position">{employee.position}</TableCell>
-                        <TableCell data-testid="employee-boat">{employee.boat || '-'}</TableCell>
-                        <TableCell>
-                          {employee.qrcode_url && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => downloadQRCode(employee.qrcode_url, employee.employee_id)}
-                              data-testid="download-qr-button"
-                            >
-                              <QrCode className="h-5 w-5" style={{ color: '#0077be' }} />
-                            </Button>
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex gap-2">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => navigate(`/edit-employee/${employee.id}`)}
-                              data-testid="edit-button"
-                            >
-                              <Edit className="h-4 w-4" style={{ color: '#0077be' }} />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleDeleteClick(employee)}
-                              data-testid="delete-button"
-                            >
-                              <Trash2 className="h-4 w-4 text-red-500" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+    <Layout user={user} onLogout={onLogout}>
+      <div className="page-header">
+        <h1 className="page-title">Tableau de bord</h1>
+        <p className="page-subtitle">
+          Bonjour, {user?.first_name} — {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+        </p>
       </div>
 
-      {/* Delete Confirmation Dialog */}
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Confirmer la suppression</AlertDialogTitle>
-            <AlertDialogDescription>
-              Êtes-vous sûr de vouloir supprimer l'employé{' '}
-              <strong>
-                {employeeToDelete?.first_name} {employeeToDelete?.last_name}
-              </strong>
-              ? Cette action est irréversible.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel data-testid="cancel-delete-button">Annuler</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDeleteConfirm}
-              className="bg-red-500 hover:bg-red-600"
-              data-testid="confirm-delete-button"
-            >
-              Supprimer
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
-  );
-};
+      {isAdmin && stats && (
+        <div className="stats-grid">
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#EEF2FF' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.total_employees}</div>
+              <div className="stat-label">Employés</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#FFFBEB' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.pending_requests}</div>
+              <div className="stat-label">En attente</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#F0FDF4' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2">
+                <polyline points="20,6 9,17 4,12"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.approved_this_year}</div>
+              <div className="stat-label">Approuvées (année)</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#FFF1F2' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.on_leave_today}</div>
+              <div className="stat-label">Absents aujourd'hui</div>
+            </div>
+          </div>
+        </div>
+      )}
 
-export default Dashboard;
+      {!isAdmin && stats && (
+        <div className="stats-grid">
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#EEF2FF' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.total_allocated}</div>
+              <div className="stat-label">Jours alloués</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#F0FDF4' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2">
+                <polyline points="20,6 9,17 4,12"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.total_remaining}</div>
+              <div className="stat-label">Jours restants</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#FFFBEB' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.my_pending}</div>
+              <div className="stat-label">En attente</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon" style={{ background: '#F0FDF4' }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+              </svg>
+            </div>
+            <div>
+              <div className="stat-value">{stats.my_approved_this_year}</div>
+              <div className="stat-label">Approuvées (année)</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: 'grid', gridTemplateColumns: (!isAdmin && balances.length) ? '1fr 1fr' : '1fr', gap: '24px' }}>
+        <div className="card">
+          <div className="card-header">
+            <span className="card-title">Demandes récentes</span>
+          </div>
+          <div className="table-container">
+            {recentRequests.length === 0 ? (
+              <div className="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14,2 14,8 20,8"/>
+                </svg>
+                <p>Aucune demande pour le moment</p>
+              </div>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    {isAdmin && <th>Employé</th>}
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Jours</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentRequests.map(r => (
+                    <tr key={r.id}>
+                      {isAdmin && <td style={{ fontWeight: 500 }}>{r.employee_name}</td>}
+                      <td>
+                        <span className="color-swatch" style={{ background: r.leave_type_color }} />
+                        {r.leave_type_name}
+                      </td>
+                      <td style={{ fontSize: 13, color: '#6B7280' }}>
+                        {new Date(r.start_date).toLocaleDateString('fr-FR')} → {new Date(r.end_date).toLocaleDateString('fr-FR')}
+                      </td>
+                      <td>{r.working_days}j</td>
+                      <td><StatusBadge status={r.status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+
+        {!isAdmin && balances.length > 0 && (
+          <div className="card">
+            <div className="card-header">
+              <span className="card-title">Solde des congés {new Date().getFullYear()}</span>
+            </div>
+            <div className="card-body">
+              {balances.map(b => {
+                const pct = b.annual_days > 0 ? Math.round((b.used_days / b.annual_days) * 100) : 0;
+                return (
+                  <div key={b.leave_type_id} className="balance-bar-container">
+                    <div className="balance-bar-label">
+                      <span className="balance-bar-name">
+                        <span className="color-swatch" style={{ background: b.leave_type_color }} />
+                        {b.leave_type_name}
+                      </span>
+                      <span className="balance-bar-count">{b.remaining_days} / {b.annual_days} j restants</span>
+                    </div>
+                    <div className="balance-bar-track">
+                      <div className="balance-bar-fill" style={{ width: `${pct}%`, background: b.leave_type_color }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {isAdmin && stats?.by_department && Object.keys(stats.by_department).length > 0 && (
+        <div className="card" style={{ marginTop: 24 }}>
+          <div className="card-header">
+            <span className="card-title">Jours de congé par département ({new Date().getFullYear()})</span>
+          </div>
+          <div className="card-body">
+            {Object.entries(stats.by_department).map(([dept, days]) => (
+              <div key={dept} className="balance-bar-container">
+                <div className="balance-bar-label">
+                  <span className="balance-bar-name">{dept}</span>
+                  <span className="balance-bar-count">{days} jours</span>
+                </div>
+                <div className="balance-bar-track">
+                  <div className="balance-bar-fill" style={{ width: `${Math.min(days * 5, 100)}%`, background: '#4F46E5' }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </Layout>
+  );
+}
